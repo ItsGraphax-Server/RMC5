@@ -100,7 +100,15 @@ public abstract class Token extends Citem implements Listener {
 
     public boolean isActive(Player p) {
         return (System.currentTimeMillis() - activationTime.getOrDefault(p.getUniqueId(), 0L)) <
-                (config.getInt("duration", 0) * 1000L);
+                getDurationMs();
+    }
+
+    public long getDurationMs() {
+        return config.getInt("duration", 0) * 1000L;
+    }
+
+    protected void endActive(Player p) {
+        activationTime.put(p.getUniqueId(), 0L);
     }
 
 
@@ -181,20 +189,20 @@ public abstract class Token extends Citem implements Listener {
         };
     }
 
-    public String getSprite(Player p, int slot) {
+    public @NotNull String getSprite(Player p, int slot) {
         String broken = rmc.pdc.getEquippedBroken(p, slot) ? "_broken" : "";
         return String.format("items:rmc5/token%s/%s", broken, id.id().toLowerCase());
     }
 
-    public TokenIdentifier getId() {
+    public @NotNull TokenIdentifier getId() {
         return id;
     }
 
-    public TokenRarity getRarity() {
+    public @NotNull TokenRarity getRarity() {
         return rarity;
     }
 
-    public ConfigurationSection getConfig() {
+    public @NotNull ConfigurationSection getConfig() {
         return config;
     }
 
@@ -204,7 +212,7 @@ public abstract class Token extends Citem implements Listener {
         return createItem(false);
     }
 
-    private NamespacedKey getKey(boolean broken) {
+    private @NotNull NamespacedKey getKey(boolean broken) {
         return new NamespacedKey(key.namespace(), key.getKey() + (broken ? "_broken" : ""));
     }
 
@@ -226,5 +234,10 @@ public abstract class Token extends Citem implements Listener {
     public void setItem(@NotNull ItemStack item) {
         ItemStack copy = item.clone();
         super.setItem(copy);
+    }
+
+
+    public @NotNull Component renderUi(Player p) {
+        return Component.empty();
     }
 }

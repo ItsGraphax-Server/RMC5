@@ -35,6 +35,7 @@ public class Namespaces extends NamespacesBase {
         return key("dolphin_fin");
     }
 
+
     public NamespacedKey recipeNoxiomIngotToNugget() {
         return key("noxium_ingot_to_nugget");
     }
@@ -90,6 +91,7 @@ public class Namespaces extends NamespacesBase {
         return key("token.cooldown." + id.id());
     }
 
+
     public NamespacedKey pdcBountyCoins() {
         return key("bounty.coins");
     }
@@ -103,6 +105,7 @@ public class Namespaces extends NamespacesBase {
         return key("bounty.lastUpdateCycle");
     }
 
+
     public NamespacedKey pdcItemTokenBroken() {
         return key("token.broken");
     }
@@ -110,13 +113,14 @@ public class Namespaces extends NamespacesBase {
         return key("token.id");
     }
 
+    public NamespacedKey pdcCredits() {
+        return key("credits");
+    }
+
     public NamespacedKey pdcRareCrafts() {
         return key("rare_rafts");
     }
 
-    public NamespacedKey smelterOverheating() {
-        return key("smelter_overheating");
-    }
 
     public NamespacedKey airModifier() {
         return key("air_modifier");
@@ -128,5 +132,10 @@ public class Namespaces extends NamespacesBase {
 
     public NamespacedKey heartModifier() {
         return key("heart_modifier");
+    }
+
+
+    public NamespacedKey hasteTokenBarsFont() {
+        return key("haste_token_bars");
     }
 }

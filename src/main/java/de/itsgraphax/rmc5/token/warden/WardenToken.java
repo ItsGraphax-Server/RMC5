@@ -40,7 +40,7 @@ public class WardenToken extends Token {
             if (Math.random() > config.getDouble("chance", 0.05)) return;
 
             entity.getWorld().playSound(entity.getLocation(), Sound.ENTITY_CREAKING_ATTACK, SoundCategory.MASTER, 2f, 1f);
-            Utils.circleParticles(entity.getLocation(), 1, 0.5f, Particle.DUST, new Particle.DustOptions(Color.BLACK, 2));
+            Utils.tokenCirclePlayerParticles(entity, Color.BLACK);
 
             entity.addPotionEffect(new PotionEffect(PotionEffectType.BLINDNESS, config.getInt("duration") * 20, 4));
             entity.addPotionEffect(new PotionEffect(PotionEffectType.WEAKNESS, config.getInt("duration") * 20, 0));

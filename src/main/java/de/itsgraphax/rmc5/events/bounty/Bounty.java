@@ -9,7 +9,6 @@ import io.papermc.paper.datacomponent.DataComponentTypes;
 import io.papermc.paper.datacomponent.item.Repairable;
 import io.papermc.paper.registry.RegistryAccess;
 import io.papermc.paper.registry.RegistryKey;
-import net.kyori.adventure.key.Key;
 import net.kyori.adventure.sound.Sound;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
@@ -200,14 +199,16 @@ public class Bounty extends Event {
         Player killer = damagedToLastDamager.get(killed);
         if (killer == null) {
 
-            Utils.sendSourcePrefixedMessage("misc/bounty", rmc.rt.parse("<red>No player could be found to be the last attacker of {{PLAYER}}.",
+            Utils.sendSourcePrefixedMessage("misc/bounty", "<red>",
+                    rmc.rt.parse("No player could be found to be the last attacker of {{PLAYER}}.",
                     "PLAYER", killed.getName()));
             return;
 
         }
         if (killed == killer) {
 
-            Utils.sendSourcePrefixedMessage("misc/bounty", rmc.rt.parse("<red>{{PLAYER}} has just tried to claim their own bounty 💀",
+            Utils.sendSourcePrefixedMessage("misc/bounty", "<red>",
+                    rmc.rt.parse("{{PLAYER}} has just tried to claim their own bounty 💀",
                     "PLAYER", killed.getName()));
             return;
 
@@ -216,7 +217,8 @@ public class Bounty extends Event {
         int bountyClaims = rmc.pdc.getBountyClaims(killer);
         if (bountyClaims >= config.getInt("maxClaims", 3)) {
 
-            Utils.sendSourcePrefixedMessage("misc/bounty", rmc.rt.parse("<red>{{KILLER}} could not claim {{KILLED}}'s bounty due to already having claimed a bounty.",
+            Utils.sendSourcePrefixedMessage("misc/bounty", "<red>",
+                    rmc.rt.parse("{{KILLER}} could not claim {{KILLED}}'s bounty due to already having claimed a bounty.",
                     "KILLER", killer.getName(),
                     "KILLED", killed.getName()));
             return;
@@ -244,8 +246,11 @@ public class Bounty extends Event {
         int oldKilledCoins = rmc.pdc.getBountyCoins(killed);
         rmc.pdc.setBountyCoins(killed, oldKilledCoins - bounty / 2);
 
-        Utils.sendSourcePrefixedMessage("misc/bounty",
-                rmc.rt.parse("<yellow>{{KILLER}} has claimed {{KILLED}}'s bounty of {{BOUNTY}}!")
+        Utils.sendSourcePrefixedMessage("misc/bounty", "<yellow>",
+                rmc.rt.parse("{{KILLER}} has claimed {{KILLED}}'s bounty of {{BOUNTY}}!",
+                        "KILLER", killer.getName(),
+                        "KILLED", killed.getName(),
+                        "BOUNTY", String.valueOf(bounty))
         );
         killed.getWorld().playSound(Sound.sound(new NamespacedKey("minecraft", "entity.lightning_bolt.thunder"),
                 Sound.Source.MASTER, 2, 1), killed);

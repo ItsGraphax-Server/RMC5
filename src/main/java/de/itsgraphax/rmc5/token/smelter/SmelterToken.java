@@ -136,9 +136,16 @@ public class SmelterToken extends Token {
 
     @Override
     public void onActiveTick(Player p) {
-        p.setFoodLevel(6);
+
         p.addPotionEffect(strength);
-        if (rmc.getServer().getCurrentTick() % 5 == 0) {
+
+        if (Bukkit.getCurrentTick() % 15 == 0) {
+            var food = p.getFoodLevel() - 1;
+            p.setFoodLevel(food);
+            if (food < 1) endActive(p);
+        }
+
+        if (Bukkit.getCurrentTick() % 5 == 0) {
             Utils.circleParticles(p.getLocation(), 1, 0.5f, Particle.DUST, new Particle.DustOptions(Color.ORANGE, 1));
         }
     }

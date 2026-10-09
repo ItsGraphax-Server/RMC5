@@ -4,6 +4,7 @@ import de.itsgraphax.rmc5.token.Token;
 import de.itsgraphax.rmc5.token.TokenIdentifier;
 import de.itsgraphax.rmc5.token.TokenRarity;
 import org.bukkit.entity.Player;
+import org.jetbrains.annotations.NotNull;
 
 public class UnknownToken extends Token {
     public UnknownToken() {
@@ -11,7 +12,7 @@ public class UnknownToken extends Token {
     }
 
     @Override
-    public String getSprite(Player p, int slot) {
+    public @NotNull String getSprite(Player p, int slot) {
         return "items:item/barrier";
     }
 }

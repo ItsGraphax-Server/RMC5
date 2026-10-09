@@ -17,7 +17,7 @@ class RmcPluginBootstrap implements PluginBootstrap {
         context.getLifecycleManager().registerEventHandler(LifecycleEvents.DATAPACK_DISCOVERY.newHandler(
                 event -> {
                     try {
-                        URL resource = this.getClass().getResource("/dp");
+                        URL resource = this.getClass().getResource("/datapack");
                         assert resource != null;
                         URI uri = resource.toURI();
                         event.registrar().discoverPack(uri, "rmcProvided");

@@ -1,5 +1,7 @@
 package de.itsgraphax.rmc5.token;
 
+import de.itsgraphax.fusion.engine.text.positionedText.ComponentWidth;
+import de.itsgraphax.fusion.engine.text.positionedText.Offset;
 import de.itsgraphax.rmc5.managers.PdcData;
 import net.kyori.adventure.text.Component;
 import org.bukkit.entity.Player;
@@ -61,12 +63,23 @@ public class TokenManager {
     public Component renderTokenUi(Player p) {
         Token token0 = tokenFromId(rmc.pdc.getEquippedToken(p, 0));
         Token token1 = tokenFromId(rmc.pdc.getEquippedToken(p, 1));
-        return
+
+        Component tokenUi =
                 rmc.rt.parse("{{COOLDOWN0}} <sprite:{{ICON0}}> <sprite:{{ICON1}}> {{COOLDOWN1}}",
                         "ICON0", token0.getSprite(p, 0),
                         "ICON1", token1.getSprite(p, 1),
                         "COOLDOWN0", token0.getCooldownString(p),
                         "COOLDOWN1", token1.getCooldownString(p));
+
+        int tokenUiWidth = ComponentWidth.calculateWidth(tokenUi);
+        Component padding = Offset.createOffset(-(tokenUiWidth / 2));
+
+        return Component.empty()
+                .append(padding)
+                .append(tokenUi)
+                .append(padding)
+                .append(token0.renderUi(p))
+                .append(token1.renderUi(p));
     }
 
     public UnequipResult unequipToken(@NotNull Player p, int slot) {

@@ -1,7 +1,6 @@
 package de.itsgraphax.rmc5.misc;
 
 import net.kyori.adventure.audience.Audience;
-import net.kyori.adventure.key.Key;
 import net.kyori.adventure.title.Title;
 import net.kyori.adventure.sound.Sound;
 import org.bukkit.Bukkit;

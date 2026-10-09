@@ -3,18 +3,18 @@ package de.itsgraphax.rmc5.misc;
 import com.destroystokyo.paper.profile.PlayerProfile;
 import net.kyori.adventure.audience.Audience;
 import net.kyori.adventure.text.Component;
-import org.bukkit.Bukkit;
-import org.bukkit.Location;
-import org.bukkit.Particle;
-import org.bukkit.World;
+import org.bukkit.*;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
 
 import java.util.function.Consumer;
 
 import static de.itsgraphax.rmc5.RmcPlugin.rmc;
 
 public class Utils {
-    public static <T> void circleParticles(Location oLoc, float radius, float spacing, Particle particleType, T data) {
+    public static <T> void circleParticles(Location oLoc, double radius, double spacing, Particle particleType, T data) {
         Location loc = oLoc.clone();
         loc.add(0, 0.1f, 0);
         World world = loc.getWorld();
@@ -36,6 +36,10 @@ public class Utils {
         }
     }
 
+    public static void tokenCirclePlayerParticles(Entity e, Color color) {
+        circleParticles(e.getLocation(), 1, 0.5, Particle.DUST, new Particle.DustOptions(color, 1f));
+    }
+
     public static Audience getOnlineAudience() {
         return Audience.audience(Bukkit.getOnlinePlayers());
     }
@@ -46,11 +50,15 @@ public class Utils {
         p.setPlayerProfile(profile);
     }
 
-    public static Component sourcePrefix(String spriteKey, Component suffix) {
-        return rmc.rt.parse(String.format("[<sprite:items:rmc5/%s>] ", spriteKey)).append(suffix);
+    public static Component sourcePrefix(String spriteKey, String prefix, Component suffix) {
+        return rmc.rt.parse(String.format("[<sprite:items:rmc5/%s>] %s", spriteKey, prefix)).append(suffix);
     }
 
-    public static void sendSourcePrefixedMessage(String spriteKey, Component suffix) {
-        getOnlineAudience().sendMessage(sourcePrefix(spriteKey, suffix));
+    public static void sendSourcePrefixedMessage(String spriteKey, String prefix, Component suffix) {
+        getOnlineAudience().sendMessage(sourcePrefix(spriteKey, prefix, suffix));
+    }
+
+    public static PotionEffect tokenEffect(PotionEffectType type, int amplifier) {
+        return new PotionEffect(type, 15, amplifier, true);
     }
 }
