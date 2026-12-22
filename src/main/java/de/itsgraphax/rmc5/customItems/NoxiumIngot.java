@@ -1,10 +1,11 @@
 package de.itsgraphax.rmc5.customItems;
 
 import de.itsgraphax.grphxLib.citems.Citem;
-import de.itsgraphax.rmc5.HasPlugin;
 
-public class NoxiumIngot extends Citem implements HasPlugin {
+import static de.itsgraphax.rmc5.RmcPlugin.rmc;
+
+public class NoxiumIngot extends Citem {
     public NoxiumIngot() {
-        super(rmc.ns().itemNoxiumIngot());
+        super(rmc.ns.itemNoxiumIngot());
     }
 }

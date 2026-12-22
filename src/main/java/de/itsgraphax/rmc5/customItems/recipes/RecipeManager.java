@@ -18,5 +18,6 @@ public class RecipeManager {
         FireTokenRecipe.register();
         CrabTokenRecipe.register();
         WaterTokenRecipe.register();
+        BeaconTokenRecipe.register();
     }
 }

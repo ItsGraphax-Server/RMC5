@@ -32,7 +32,7 @@ public final class EventManager {
 
 
     public void tick() {
-        Event event = getEvent(rmc.data().getCurrentEvent());
+        Event event = getEvent(rmc.data.getCurrentEvent());
         event.tick();
     }
 }

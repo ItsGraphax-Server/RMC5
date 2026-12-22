@@ -78,6 +78,9 @@ public class Namespaces extends NamespacesBase {
     public NamespacedKey recipePotionToken() {
         return key("potion_token");
     }
+    public NamespacedKey recipeBeaconToken() {
+        return key("beacon_token");
+    }
 
 
     public NamespacedKey pdcEquippedTokenId(int slot) {

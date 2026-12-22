@@ -36,7 +36,6 @@ public class BeaconToken extends Token {
 
     protected final Map<UUID, BeaconPlayerData> uuidToData = new HashMap<>();
 
-
     public BeaconToken() {
         super(TokenIdentifier.BEACON, TokenRarity.EPIC);
     }
@@ -69,15 +68,17 @@ public class BeaconToken extends Token {
     protected void updateLevel(Player p) {
         var data = getPlayerData(p);
 
-        if (data.points < 0 && data.level > 0) {
-            data.level--;
-            data.points = getMaxPointsForLevel(data.level) - 1;
+        if (data.points < 0) {
+            if (data.level > 0) {
+                data.level--;
+                data.points = getMaxPointsForLevel(data.level) - 1;
 
-            p.playSound(Sound.sound(Key.key("minecraft", "block.beacon.deactivate"),
-            Sound.Source.MASTER, 1, (float) (1 + data.level * 0.2)), p);
+                p.playSound(Sound.sound(Key.key("minecraft", "block.beacon.deactivate"),
+                        Sound.Source.MASTER, 1, (float) (1 + data.level * 0.2)), p);
+            } else data.points = 0;
         }
 
-        if (data.points >= getMaxPointsForLevel(data.level)) {
+        if (data.points >= getMaxPointsForLevel(data.level) && data.level < 4) {
             data.level++;
             data.points = 0;
 
@@ -120,8 +121,8 @@ public class BeaconToken extends Token {
         builder.append("\u1000");
         builder.append(innerChar);
 
-        builder.append(onChar.repeat(Math.max(0, (onParts - 1))));
-        builder.append(offChar.repeat(Math.max(0, (BAR_WIDTH - onParts - 1))));
+        builder.repeat(onChar, Math.max(0, (onParts - 1)));
+        builder.repeat(offChar, Math.max(0, (BAR_WIDTH - onParts - 1)));
 
         builder.append("\u1000");
         builder.append(innerChar).append(outerChar);
@@ -146,17 +147,19 @@ public class BeaconToken extends Token {
     @EventHandler
     void onBlockBreak(BlockBreakEvent e) {
         Player p = e.getPlayer();
+        if (!hasWorkingToken(p) || isActive(p)) return;
 
-        rewardPoints(p, 1);
+        rewardPoints(p, 2);
         updateLevel(p);
     }
 
     @EventHandler
     void onDamage(EntityDamageByEntityEvent e) {
         if (!(e.getDamager() instanceof Player p)) return;
-        if (!hasWorkingToken(p)) return;
+        if (!hasWorkingToken(p) || isActive(p)) return;
 
-        rewardPoints(p, (int) Math.ceil(e.getDamage()));
+        rewardPoints(p, (int) Math.ceil(e.getDamage() * 0.5));
+        updateLevel(p);
     }
 
     @Override
@@ -165,8 +168,8 @@ public class BeaconToken extends Token {
 
 
         if (System.currentTimeMillis() > data.nextPointDeduction) {
-            data.points -= (int) (getMaxPointsForLevel(data.level) *
-                        config.getDouble("pointDeductionMultiplier"));
+            data.points -= (int) Math.ceil(getMaxPointsForLevel(data.level) *
+                            config.getDouble("pointDeductionMultiplier"));
             updateLevel(p);
 
             data.nextPointDeduction = System.currentTimeMillis() + 250;
@@ -175,7 +178,8 @@ public class BeaconToken extends Token {
 
         ConfigurationSection effects = config.getConfigurationSection(
                 String.format("effects.%s", data.level));
-        assert effects != null;
+
+        if (effects == null) return;
 
         for (String effect : effects.getKeys(false)) {
             int val = effects.getInt(effect);
@@ -183,10 +187,7 @@ public class BeaconToken extends Token {
                 case "minHunger" -> {
                     if (p.getFoodLevel() < val) p.setFoodLevel(val);
                 }
-                default -> {
-                    p.addPotionEffect(Utils.tokenEffect(
-                        potionEffectRegistry.get(Key.key("minecraft", effect)), val));
-                }
+                default -> p.addPotionEffect(Utils.tokenEffect(potionEffectRegistry.get(Key.key(effect)), val));
             }
         }
 
@@ -214,7 +215,7 @@ public class BeaconToken extends Token {
         var data = getPlayerData(p);
 
         if (data.level < 4) data.level++;
-        data.points = getMaxPointsForLevel(data.level) - 1;
+        data.points = getMaxPointsForLevel(data.level);
         data.nextPointDeduction = System.currentTimeMillis() + getDurationMs();
     }
 }

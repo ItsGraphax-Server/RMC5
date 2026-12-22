@@ -38,11 +38,7 @@ public class Debug {
 
     @Executes("reload")
     void reload(CommandSender sender) {
-        rmc.saveDefaultConfig();
-
-        rmc.reloadConfig();
-        rmc.tokenManager.reloadConfig();
-        rmc.eventManager.reloadConfig();
+        rmc.reload();
 
         sender.sendMessage(rmc.rt.parse("<green>Successfully reloaded config!"));
     }

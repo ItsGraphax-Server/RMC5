@@ -13,6 +13,6 @@ public class UnknownToken extends Token {
 
     @Override
     public @NotNull String getSprite(Player p, int slot) {
-        return "items:item/barrier";
+        return "items:rmc5/misc/unknown";
     }
 }

@@ -126,14 +126,14 @@ tokens:
     maxCrafts: 3
 
     # Passive
-    pointReqBase: 10
-    pointReqMultiplier: 2
+    pointReqBase: 5
+    pointReqMultiplier: 3
     pointDeductionMultiplier: 0.1
-    pointDeductionGrace: 5
+    pointDeductionGrace: 4
 
     effects:
       _config:
-        - noUpdate
+        noUpdate: true
       0:
       1:
         haste: 0
@@ -150,6 +150,13 @@ tokens:
         speed: 1
         minHunger: 19
         strength: 1
+  PHANTOM:
+    cooldown: 1
+  GLITCH:
+    cooldown: 660
+
+    # Passive
+    unequipChance: 0.03
 
 trader:
   min: 60
@@ -183,3 +190,11 @@ events:
 
     # The max amount of bounties a player can claim
     maxClaims: 1
+
+misc:
+  enderPearlCooldown: 400
+  itemLimits:
+    _config:
+      noUpdate: true
+
+    TOTEM_OF_UNDYING: 3

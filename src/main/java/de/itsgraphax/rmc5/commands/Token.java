@@ -7,8 +7,6 @@ import net.strokkur.commands.paper.Description;
 import net.strokkur.commands.paper.Executor;
 import org.bukkit.entity.Player;
 
-import java.time.LocalDateTime;
-
 import static de.itsgraphax.rmc5.RmcPlugin.rmc;
 
 @Command("token")
@@ -44,6 +42,6 @@ public class Token {
 
         token.callOnTrigger(p);
 
-        rmc.pdc.setLastUse(p, id, LocalDateTime.now());
+        rmc.pdc.setLastUse(p, id, System.currentTimeMillis());
     }
 }

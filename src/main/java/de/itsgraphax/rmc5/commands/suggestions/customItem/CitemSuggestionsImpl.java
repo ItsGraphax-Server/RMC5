@@ -4,14 +4,15 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.suggestion.Suggestions;
 import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 import de.itsgraphax.grphxLib.citems.Citem;
-import de.itsgraphax.rmc5.HasPlugin;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 
 import java.util.Collection;
 import java.util.concurrent.CompletableFuture;
 
-public class CitemSuggestionsImpl implements HasPlugin {
-    private static final Collection<Citem> SUGGESTIONS = rmc.cim().values();
+import static de.itsgraphax.rmc5.RmcPlugin.rmc;
+
+public class CitemSuggestionsImpl {
+    private static final Collection<Citem> SUGGESTIONS = rmc.cim.values();
 
     @CitemSuggestions
     public static CompletableFuture<Suggestions> provide(CommandContext<CommandSourceStack> ctx, SuggestionsBuilder builder) {

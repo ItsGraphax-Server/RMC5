@@ -7,6 +7,8 @@ import de.itsgraphax.rmc5.token.TokenIdentifier;
 import org.bukkit.Material;
 import org.bukkit.inventory.ShapedRecipe;
 
+import static de.itsgraphax.rmc5.RmcPlugin.rmc;
+
 public class WaterTokenRecipe implements RecipeHelper {
     public static void register() {
         Citem token = rmc.tokenManager.tokenFromId(TokenIdentifier.WATER);

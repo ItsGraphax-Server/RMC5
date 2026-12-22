@@ -1,6 +1,21 @@
 {
     "pack": {
-        "description": "RMC S5 Resource Pack",
+        "description": [
+            {
+                "text": "RMC S5 ",
+                "color": "red",
+                "bold": true
+            },
+            {
+                "text": "Resource Pack",
+                "color": "white",
+                "bold": false
+            },
+            {
+                "text": "\nv1.3.0",
+                "color": "dark_gray"
+            }
+        ],
         "min_format": [94, 1],
         "max_format": [107, 1]
     }

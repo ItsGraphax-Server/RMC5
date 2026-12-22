@@ -15,9 +15,11 @@ import org.bukkit.inventory.ShapedRecipe;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
+import static de.itsgraphax.rmc5.RmcPlugin.rmc;
+
 public class CrabTokenRecipe implements RecipeHelper {
     public static void register() {
-        Citem token = rmc.tokenManager().tokenFromId(TokenIdentifier.CRAB);
+        Citem token = rmc.tokenManager.tokenFromId(TokenIdentifier.CRAB);
         Citem noxiumIngot = ci.get(ns.itemNoxiumIngot());
         assert noxiumIngot != null;
 

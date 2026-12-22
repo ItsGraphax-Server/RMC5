@@ -1,11 +1,11 @@
 from json import dump
 from PIL import Image
 
-ROOT = r"./src/main/resources/resourcepack/"
+ROOT = r"."
 NAMESPACE = "rmc5"
 ITEMS = {
     "fire": {"type": "token", "rarity": "rare", "lang": "Fire Token"},
-    "warden": {"type": "token", "rarity": "epic", "lang": "warden Token"},
+    "warden": {"type": "token", "rarity": "epic", "lang": "Warden Token"},
     "smelter": {"type": "token", "rarity": "rare", "lang": "Smelter Token"},
     "air": {"type": "token", "rarity": "rare", "lang": "Air Token"},
     "crab": {"type": "token", "rarity": "epic", "lang": "Crab Token"},
@@ -14,6 +14,8 @@ ITEMS = {
     "heart": {"type": "token", "rarity": "mythic", "lang": "Heart Token"},
     "water": {"type": "token", "rarity": "rare", "lang": "Water Token"},
     "beacon": {"type": "token", "rarity": "epic", "lang": "Beacon Token"},
+    "phantom": {"type": "token", "rarity": "rare", "lang": "Phantom Token"},
+    "glitch": {"type": "token", "rarity": "mythic", "lang": "Glitch Token"},
     "noxium_ingot": {"type": "item", "lang": "Noxium Ingot"},
     "noxium_nugget": {"type": "item", "lang": "Noxium Sheet"},
     "dolphin_fin": {"type": "item", "lang": "Dolphin Fin"},
@@ -24,6 +26,7 @@ ITEMS = {
     "misc/bounty":  {"type": "atlas"},
     "misc/coins":  {"type": "atlas"},
     "misc/credit":  {"type": "atlas"},
+    "misc/unknown": {"type": "atlas"}
 }
 
 lang = {

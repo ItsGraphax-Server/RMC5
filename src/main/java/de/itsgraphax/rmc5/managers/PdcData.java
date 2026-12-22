@@ -11,8 +11,6 @@ import org.bukkit.persistence.PersistentDataType;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.time.LocalDateTime;
-
 import static de.itsgraphax.rmc5.RmcPlugin.rmc;
 
 public class PdcData extends PdcDataBase {
@@ -61,13 +59,15 @@ public class PdcData extends PdcDataBase {
     }
 
 
-    public LocalDateTime getLastUse(@NotNull Player p, TokenIdentifier id) {
-        return LocalDateTime.parse(pdc(p)
-                .getOrDefault(ns.pdcLastTokenUse(id), PersistentDataType.STRING,
-                        LocalDateTime.MIN.toString()));
+    public long getLastUse(@NotNull Player p, TokenIdentifier id) {
+        try {
+            return pdc(p).getOrDefault(ns.pdcLastTokenUse(id), PersistentDataType.LONG, 0L);
+        } catch (IllegalArgumentException e) {
+            return 0;
+        }
     }
-    public void setLastUse(@NotNull Player p, TokenIdentifier id, LocalDateTime ldt) {
-        pdc(p).set(ns.pdcLastTokenUse(id), PersistentDataType.STRING, ldt.toString());
+    public void setLastUse(@NotNull Player p, TokenIdentifier id, long time) {
+        pdc(p).set(ns.pdcLastTokenUse(id), PersistentDataType.LONG, time);
     }
     public void resetLastUse(@NotNull Player p, TokenIdentifier id) {
         pdc(p).remove(ns.pdcLastTokenUse(id));

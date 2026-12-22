@@ -2,7 +2,6 @@ package de.itsgraphax.rmc5;
 
 import de.itsgraphax.grphxLib.citems.CitemListener;
 import de.itsgraphax.grphxLib.citems.CitemManager;
-import de.itsgraphax.grphxLib.config.ConfigUpdater;
 import de.itsgraphax.grphxLib.shorthands.OnEnable;
 import de.itsgraphax.grphxLib.utils.ResourcepackSender;
 import de.itsgraphax.grphxLib.utils.RichText;
@@ -18,13 +17,9 @@ import de.itsgraphax.rmc5.managers.Namespaces;
 import de.itsgraphax.rmc5.managers.PdcData;
 import de.itsgraphax.rmc5.managers.RmcDataManager;
 import de.itsgraphax.rmc5.managers.UIManager;
-import de.itsgraphax.rmc5.misc.Cure4AllListener;
-import de.itsgraphax.rmc5.misc.DisableFireAspectListener;
-import de.itsgraphax.rmc5.misc.NoMaceEnchantListener;
-import de.itsgraphax.rmc5.misc.TraderSpawner;
+import de.itsgraphax.rmc5.misc.*;
 import de.itsgraphax.rmc5.token.TokenListener;
 import de.itsgraphax.rmc5.token.TokenManager;
-import net.kyori.adventure.text.logger.slf4j.ComponentLogger;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public final class RmcPlugin extends JavaPlugin {
@@ -53,11 +48,10 @@ public final class RmcPlugin extends JavaPlugin {
 
     @Override
     public void onEnable() {
-        new ConfigUpdater(this, "config.yml").updateConfig();
-        reloadConfig();
-
         tokenManager = new TokenManager();
         eventManager = new EventManager();
+
+        reload();
 
         cim.register(new NoxiumIngot());
         cim.register(new NoxiumNugget());
@@ -70,18 +64,27 @@ public final class RmcPlugin extends JavaPlugin {
 
 
         OnEnable.registerEvents(this,
+                new ResourcepackSender("rmc5", "1.3.0"),
+
                 new CitemListener(cim),
                 new TokenListener(),
-                new AdvancementListener(),
-                new WanderingTraderListener(),
+
                 new RecipeListener(),
+
+                new AdvancementListener(),
+                new DolphinFinListener(),
+
+                new WanderingTraderListener(),
+
                 new DisableFireAspectListener(),
                 new NoMaceEnchantListener(),
                 new Cure4AllListener(),
-                new DolphinFinListener(),
-                new ResourcepackSender("rmc5", "1.3.0")
+
+                new EnderPearlCooldown(),
+                new ItemLimiter()
         );
         OnEnable.registerEvents(this, tokenManager.allTokens());
+
         OnEnable.registerCommands(this,
                 DebugBrigadier::register,
                 TokenBrigadier::register,
@@ -100,46 +103,16 @@ public final class RmcPlugin extends JavaPlugin {
 
     @Override
     public void onDisable() {
-        logger().info(rt.parse("RmcPlugin successfully disabled"));
+        getLogger().info("RmcPlugin successfully disabled");
     }
 
-    @Deprecated
-    public static RmcPlugin instance() {
-        return rmc;
-    }
+    public void reload() {
+        saveDefaultConfig();
+        //new ConfigUpdater(this, "config.yml").updateConfig();
 
-    @Deprecated
-    public ComponentLogger logger() {
-        return getComponentLogger();
-    }
+        this.reloadConfig();
+        this.tokenManager.reloadConfig();
+        this.eventManager.reloadConfig();
 
-    @Deprecated
-    public CitemManager cim() {
-        return cim;
-    }
-
-    @Deprecated
-    public RichText rt() {
-        return rt;
-    }
-
-    @Deprecated
-    public Namespaces ns() {
-        return ns;
-    }
-
-    @Deprecated
-    public PdcData pdc() {
-        return pdc;
-    }
-
-    @Deprecated
-    public RmcDataManager data() {
-        return data;
-    }
-
-    @Deprecated
-    public TokenManager tokenManager() {
-        return tokenManager;
     }
 }

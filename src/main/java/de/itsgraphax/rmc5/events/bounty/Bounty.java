@@ -197,7 +197,9 @@ public class Bounty extends Event {
 
         // get killer
         Player killer = damagedToLastDamager.get(killed);
-        if (killer == null) {
+        if (killer == null ||
+                !killer.isOnline() ||
+                killer.getLocation().distanceSquared(killed.getLocation()) > 100*100) {
 
             Utils.sendSourcePrefixedMessage("misc/bounty", "<red>",
                     rmc.rt.parse("No player could be found to be the last attacker of {{PLAYER}}.",

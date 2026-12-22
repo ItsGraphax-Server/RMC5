@@ -74,12 +74,14 @@ public class TokenManager {
         int tokenUiWidth = ComponentWidth.calculateWidth(tokenUi);
         Component padding = Offset.createOffset(-(tokenUiWidth / 2));
 
-        return Component.empty()
+        Component result = Component.empty()
+                .append(padding)
                 .append(padding)
                 .append(tokenUi)
-                .append(padding)
-                .append(token0.renderUi(p))
-                .append(token1.renderUi(p));
+                .append(padding);
+        if (token0.hasWorkingToken(p)) result = result.append(token0.renderUi(p));
+        if (token1.hasWorkingToken(p)) result = result.append(token1.renderUi(p));
+        return result;
     }
 
     public UnequipResult unequipToken(@NotNull Player p, int slot) {

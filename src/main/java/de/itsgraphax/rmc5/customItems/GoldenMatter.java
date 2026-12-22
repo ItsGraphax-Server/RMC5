@@ -1,10 +1,11 @@
 package de.itsgraphax.rmc5.customItems;
 
 import de.itsgraphax.grphxLib.citems.Citem;
-import de.itsgraphax.rmc5.HasPlugin;
 
-public class GoldenMatter extends Citem implements HasPlugin {
+import static de.itsgraphax.rmc5.RmcPlugin.rmc;
+
+public class GoldenMatter extends Citem {
     public GoldenMatter() {
-        super(rmc.ns().itemGoldenMatter());
+        super(rmc.ns.itemGoldenMatter());
     }
 }

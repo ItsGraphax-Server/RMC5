@@ -17,8 +17,6 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
 import org.jetbrains.annotations.NotNull;
 
-import java.time.Duration;
-import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -150,9 +148,11 @@ public abstract class Token extends Citem implements Listener {
     public void onTick(Player p) {
     }
 
-    public void onActiveTick(Player p) {}
+    public void onActiveTick(Player p) {
+    }
 
-    public void onActiveEnd(Player p) {}
+    public void onActiveEnd(Player p) {
+    }
 
 
     public int getBaseCooldown() {
@@ -160,10 +160,9 @@ public abstract class Token extends Citem implements Listener {
     }
 
     public long secondsSinceLastUse(Player p) {
-        LocalDateTime lastUse = rmc.pdc.getLastUse(p, id);
-        int baseCooldown = getBaseCooldown();
+        var lastUse = rmc.pdc.getLastUse(p, id);
 
-        return Duration.between(lastUse, LocalDateTime.now()).toSeconds();
+        return (System.currentTimeMillis() - lastUse) / 1000;
     }
 
     public boolean onCooldown(Player p) {
@@ -172,7 +171,7 @@ public abstract class Token extends Citem implements Listener {
 
     public String getCooldownString(Player p) {
         double total = getBaseCooldown();
-        double elapsed = secondsSinceLastUse(p);
+        long elapsed = secondsSinceLastUse(p);
 
         double progress = Math.min(elapsed / total, 1.0);
 

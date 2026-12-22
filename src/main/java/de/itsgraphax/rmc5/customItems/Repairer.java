@@ -1,10 +1,11 @@
 package de.itsgraphax.rmc5.customItems;
 
 import de.itsgraphax.grphxLib.citems.Citem;
-import de.itsgraphax.rmc5.HasPlugin;
 
-public class Repairer extends Citem implements HasPlugin {
+import static de.itsgraphax.rmc5.RmcPlugin.rmc;
+
+public class Repairer extends Citem {
     public Repairer() {
-        super(rmc.ns().itemRepairer());
+        super(rmc.ns.itemRepairer());
     }
 }

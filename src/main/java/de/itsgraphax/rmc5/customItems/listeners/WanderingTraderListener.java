@@ -1,7 +1,6 @@
 package de.itsgraphax.rmc5.customItems.listeners;
 
 import de.itsgraphax.grphxLib.citems.Citem;
-import de.itsgraphax.rmc5.HasPlugin;
 import org.bukkit.Material;
 import org.bukkit.entity.WanderingTrader;
 import org.bukkit.event.EventHandler;
@@ -13,7 +12,9 @@ import org.bukkit.inventory.MerchantRecipe;
 import java.util.ArrayList;
 import java.util.List;
 
-public class WanderingTraderListener implements Listener, HasPlugin {
+import static de.itsgraphax.rmc5.RmcPlugin.rmc;
+
+public class WanderingTraderListener implements Listener {
     @EventHandler
     void onSpawn(EntitySpawnEvent e) {
         if (!(e.getEntity() instanceof WanderingTrader entity)) return;
@@ -21,8 +22,8 @@ public class WanderingTraderListener implements Listener, HasPlugin {
         List<MerchantRecipe> trades = new ArrayList<>(entity.getRecipes());
 
         Citem citem;
-        if (Math.random() < 0.05) citem = rmc.cim().get(rmc.ns().itemDarkMatter());
-        else citem = rmc.cim().get(rmc.ns().itemBlueMatter());
+        if (Math.random() < 0.05) citem = rmc.cim.get(rmc.ns.itemDarkMatter());
+        else citem = rmc.cim.get(rmc.ns.itemBlueMatter());
         assert citem != null;
 
         ItemStack result = citem.createItem();

@@ -3,7 +3,9 @@ package de.itsgraphax.rmc5.token;
 import de.itsgraphax.rmc5.token.air.AirToken;
 import de.itsgraphax.rmc5.token.crab.CrabToken;
 import de.itsgraphax.rmc5.token.beacon.BeaconToken;
+import de.itsgraphax.rmc5.token.glitch.GlitchToken;
 import de.itsgraphax.rmc5.token.heart.HeartToken;
+import de.itsgraphax.rmc5.token.phantom.PhantomToken;
 import de.itsgraphax.rmc5.token.villager.VillagerToken;
 import de.itsgraphax.rmc5.token.warden.WardenToken;
 import de.itsgraphax.rmc5.token.fire.FireToken;
@@ -28,7 +30,9 @@ public enum TokenIdentifier {
     HEART(HeartToken::new),
     POTION(PotionToken::new),
     WATER(WaterToken::new),
-    BEACON(BeaconToken::new);
+    BEACON(BeaconToken::new),
+    PHANTOM(PhantomToken::new),
+    GLITCH(GlitchToken::new);
 
     private final Supplier<Token> factory;
 

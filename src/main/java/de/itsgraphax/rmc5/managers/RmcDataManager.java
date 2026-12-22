@@ -34,6 +34,7 @@ public class RmcDataManager extends DataManager {
     public void setCurrentEvent(EventIdentifier id) {
         EventIdentifier lastEvent = getCurrentEvent();
         data.set("currentEvent", id.toString());
+        save();
         rmc.eventManager.getEvent(lastEvent).onEnd();
         rmc.eventManager.getEvent(id).onStart();
     }

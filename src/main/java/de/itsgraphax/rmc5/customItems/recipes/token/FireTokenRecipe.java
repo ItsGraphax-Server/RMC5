@@ -7,9 +7,11 @@ import de.itsgraphax.rmc5.token.TokenIdentifier;
 import org.bukkit.Material;
 import org.bukkit.inventory.ShapedRecipe;
 
+import static de.itsgraphax.rmc5.RmcPlugin.rmc;
+
 public class FireTokenRecipe implements RecipeHelper {
     public static void register() {
-        Citem token = rmc.tokenManager().tokenFromId(TokenIdentifier.FIRE);
+        Citem token = rmc.tokenManager.tokenFromId(TokenIdentifier.FIRE);
         Citem noxiumIngot = ci.get(ns.itemNoxiumIngot());
         assert noxiumIngot != null;
 
