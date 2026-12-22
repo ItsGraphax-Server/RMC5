@@ -6,6 +6,8 @@ import de.itsgraphax.rmc5.events.EventIdentifier;
 import net.strokkur.commands.Command;
 import net.strokkur.commands.Executes;
 import net.strokkur.commands.Subcommand;
+import net.strokkur.commands.arguments.StringArg;
+import net.strokkur.commands.arguments.StringArgType;
 import net.strokkur.commands.paper.Executor;
 import net.strokkur.commands.paper.RequiresOP;
 import org.bukkit.NamespacedKey;
@@ -102,6 +104,30 @@ public class Debug {
         @Executes("set")
         void setEvent(String id) {
             rmc.data.setCurrentEvent(EventIdentifier.valueOf(id));
+        }
+    }
+
+    @Subcommand("credits")
+    static class CreditsSub {
+        @Executes("get")
+        void getCredits(CommandSender s, Player p) {
+            int bal = rmc.pdc.getCredits(p);
+            s.sendMessage(String.valueOf(bal));
+        }
+
+        @Executes("mod")
+        void modCredits(CommandSender s, Player p, int amount) {
+            int bal = rmc.pdc.getCredits(p);
+            rmc.pdc.setCredits(p, bal + amount);
+            s.sendMessage(String.format("%s -> %s", bal, bal + amount));
+        }
+    }
+
+    @Subcommand("test")
+    static class TestSub {
+        @Executes("minimessage")
+        void parseMiniMessage(CommandSender s, @StringArg(StringArgType.STRING) String string) {
+            s.sendMessage(rmc.rt.parse(string));
         }
     }
 }

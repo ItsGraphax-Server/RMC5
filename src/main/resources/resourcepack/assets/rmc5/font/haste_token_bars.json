@@ -1,0 +1,23 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "rmc5:font/haste_token_bars.png",
+      "height": 7,
+      "ascent": -10,
+      "chars": [
+        "\u0001\u0002\u0003\u0004",
+        "\u0011\u0012\u0013\u0014",
+        "\u0021\u0022\u0023\u0024",
+        "\u0031\u0032\u0033\u0034",
+        "\u0041\u0042\u0043\u0044"
+      ]
+    },
+    {
+      "type": "space",
+      "advances": {
+        "\u1000":-1
+      }
+    }
+  ]
+}

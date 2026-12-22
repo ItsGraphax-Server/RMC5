@@ -15,11 +15,11 @@ tokens:
 
     # Passive
     chance: 0.05
-    duration: 7
+    passiveDuration: 7
 
     # Active
     radius: 15
-    activeDuration: 15
+    duration: 15
   SMELTER:
     cooldown: 210
 
@@ -104,16 +104,14 @@ tokens:
     multiplier: 1.5
   VILLAGER:
     cooldown: 1
-
-    # Passive
   HEART:
     cooldown: 240
 
     # Passive
-    heartMod: 10
+    heartMod: 6
 
     # Active
-    resistanceTime: 30
+    duration: 15
     resistanceAmplifier: 2
   WATER:
     cooldown: 180
@@ -122,6 +120,36 @@ tokens:
     duration: 10
     radius: 4.0
     strength: 0.82
+  BEACON:
+    cooldown: 120
+    duration: 30
+    maxCrafts: 3
+
+    # Passive
+    pointReqBase: 10
+    pointReqMultiplier: 2
+    pointDeductionMultiplier: 0.1
+    pointDeductionGrace: 5
+
+    effects:
+      _config:
+        - noUpdate
+      0:
+      1:
+        haste: 0
+        speed: 0
+      2:
+        haste: 2
+        speed: 1
+      3:
+        haste: 2
+        speed: 1
+        strength: 0
+      4:
+        haste: 9
+        speed: 1
+        minHunger: 19
+        strength: 1
 
 trader:
   min: 60
@@ -151,7 +179,7 @@ events:
       maxRand: 1.25
 
     # The killed/popped player gets a reduction of bounty * multiplier
-    killedReductionMultiplier: 0.5
+    killedReductionMultiplier: 0.2
 
     # The max amount of bounties a player can claim
     maxClaims: 1

@@ -1,5 +1,6 @@
 package de.itsgraphax.rmc5.token.warden;
 
+import de.itsgraphax.rmc5.misc.Utils;
 import de.itsgraphax.rmc5.token.Token;
 import de.itsgraphax.rmc5.token.TokenIdentifier;
 import de.itsgraphax.rmc5.token.TokenRarity;
@@ -25,6 +26,8 @@ import org.bukkit.potion.PotionEffectType;
 import java.util.HashSet;
 import java.util.Set;
 
+import static de.itsgraphax.rmc5.RmcPlugin.rmc;
+
 public class WardenToken extends Token {
     private final ArenaWorldManager worldManager = new ArenaWorldManager();
 
@@ -42,6 +45,8 @@ public class WardenToken extends Token {
             if (Math.random() > config.getDouble("chance", 0.05)) return;
 
             entity.getWorld().playSound(entity.getLocation(), Sound.ENTITY_CREAKING_ATTACK, SoundCategory.MASTER, 2f, 1f);
+            Utils.tokenCirclePlayerParticles(entity, Color.BLACK);
+
             entity.addPotionEffect(new PotionEffect(PotionEffectType.BLINDNESS, config.getInt("duration") * 20, 4));
             entity.addPotionEffect(new PotionEffect(PotionEffectType.WEAKNESS, config.getInt("duration") * 20, 0));
         }
@@ -80,6 +85,7 @@ public class WardenToken extends Token {
         }, config.getLong("activeDuration", 10) * 20 + 1); // one tick later!
     }
 
+    // BLOCK ACTIONS IN DIMENSION
     @EventHandler
     void onBlockPlace(BlockPlaceEvent e) {
         if (e.getPlayer().getGameMode() == GameMode.CREATIVE) return;

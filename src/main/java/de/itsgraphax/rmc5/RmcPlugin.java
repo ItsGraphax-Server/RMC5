@@ -2,12 +2,11 @@ package de.itsgraphax.rmc5;
 
 import de.itsgraphax.grphxLib.citems.CitemListener;
 import de.itsgraphax.grphxLib.citems.CitemManager;
+import de.itsgraphax.grphxLib.config.ConfigUpdater;
 import de.itsgraphax.grphxLib.shorthands.OnEnable;
 import de.itsgraphax.grphxLib.utils.ResourcepackSender;
 import de.itsgraphax.grphxLib.utils.RichText;
-import de.itsgraphax.rmc5.commands.DebugBrigadier;
-import de.itsgraphax.rmc5.commands.TokenBrigadier;
-import de.itsgraphax.rmc5.commands.UnequipBrigadier;
+import de.itsgraphax.rmc5.commands.*;
 import de.itsgraphax.rmc5.customItems.*;
 import de.itsgraphax.rmc5.customItems.listeners.AdvancementListener;
 import de.itsgraphax.rmc5.customItems.listeners.DolphinFinListener;
@@ -54,6 +53,9 @@ public final class RmcPlugin extends JavaPlugin {
 
     @Override
     public void onEnable() {
+        new ConfigUpdater(this, "config.yml").updateConfig();
+        reloadConfig();
+
         tokenManager = new TokenManager();
         eventManager = new EventManager();
 
@@ -66,7 +68,6 @@ public final class RmcPlugin extends JavaPlugin {
         cim.register(new DolphinFin());
         RecipeManager.registerRecipe();
 
-        saveDefaultConfig();
 
         OnEnable.registerEvents(this,
                 new CitemListener(cim),
@@ -78,13 +79,15 @@ public final class RmcPlugin extends JavaPlugin {
                 new NoMaceEnchantListener(),
                 new Cure4AllListener(),
                 new DolphinFinListener(),
-                new ResourcepackSender("rmc5", "1.1.0")
+                new ResourcepackSender("rmc5", "1.3.0")
         );
         OnEnable.registerEvents(this, tokenManager.allTokens());
         OnEnable.registerCommands(this,
                 DebugBrigadier::register,
                 TokenBrigadier::register,
-                UnequipBrigadier::register
+                UnequipBrigadier::register,
+                PayBrigadier::register,
+                BalanceBrigadier::register
         );
 
         getServer().getScheduler().runTaskTimer(this, () -> {
@@ -93,7 +96,6 @@ public final class RmcPlugin extends JavaPlugin {
             uiManager.render();
         }, 1, 1);
 
-        logger().info(rt.parse("RmcPlugin successfully enabled"));
     }
 
     @Override

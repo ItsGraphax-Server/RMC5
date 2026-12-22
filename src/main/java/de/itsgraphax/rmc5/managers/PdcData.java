@@ -22,6 +22,7 @@ public class PdcData extends PdcDataBase {
         super();
     }
 
+
     private @NotNull TokenIdentifier getTokenId(@NotNull PersistentDataContainerView pdc, @NotNull NamespacedKey key) {
         String id = pdc.getOrDefault(key, PersistentDataType.STRING, "");
         try {
@@ -72,6 +73,7 @@ public class PdcData extends PdcDataBase {
         pdc(p).remove(ns.pdcLastTokenUse(id));
     }
 
+
     public int getBountyCoins(@NotNull Player p) {
         return pdc(p).getOrDefault(ns.pdcBountyCoins(), PersistentDataType.INTEGER, 0);
     }
@@ -95,6 +97,7 @@ public class PdcData extends PdcDataBase {
         pdc(p).set(ns.pdcBountyClaims(), PersistentDataType.INTEGER, val);
     }
 
+
     public boolean getItemBroken(@NotNull ItemStack item) {
         return getBroken(item.getPersistentDataContainer(), ns.pdcItemTokenBroken());
     }
@@ -109,17 +112,19 @@ public class PdcData extends PdcDataBase {
         item.editPersistentDataContainer(pdc -> setTokenId(pdc, ns.pdcItemTokenId(), val));
     }
 
+
+    public int getCredits(@NotNull Player p) {
+        return pdc(p).getOrDefault(ns.pdcCredits(), PersistentDataType.INTEGER, 0);
+    }
+    public void setCredits(@NotNull Player p, int val) {
+        pdc(p).set(ns.pdcCredits(), PersistentDataType.INTEGER, val);
+    }
+
+
     public int getRareCrafts(@NotNull Player p) {
         return pdc(p).getOrDefault(ns.pdcRareCrafts(), PersistentDataType.INTEGER, 0);
     }
     public void setRareCrafts(@NotNull Player p, int val) {
         pdc(p).set(ns.pdcRareCrafts(), PersistentDataType.INTEGER, val);
-    }
-
-    public int getSmelterOverheating(@NotNull Player p) {
-        return pdc(p).getOrDefault(ns.smelterOverheating(), PersistentDataType.INTEGER, 0);
-    }
-    public void setSmelterOverheating(@NotNull Player p, int val) {
-        pdc(p).set(ns.smelterOverheating(), PersistentDataType.INTEGER, val);
     }
 }
