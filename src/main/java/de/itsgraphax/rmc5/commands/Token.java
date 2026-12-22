@@ -16,12 +16,13 @@ public class Token {
     void triggerLeft(@Executor Player p) {
         trigger(p, 0);
     }
+
     @Executes("right")
     void triggerRight(@Executor Player p) {
         trigger(p, 1);
     }
 
-    void trigger(Player p, int slot) {
+    final void trigger(Player p, int slot) {
         TokenIdentifier id = rmc.pdc.getEquippedToken(p, slot);
         boolean broken = rmc.pdc.getEquippedBroken(p, slot);
         if (id == TokenIdentifier.UNKNOWN) {

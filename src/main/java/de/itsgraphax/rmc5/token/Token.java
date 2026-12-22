@@ -142,6 +142,7 @@ public abstract class Token extends Citem implements Listener {
     public void onUnequip(Player p) {
     }
 
+
     public void onTrigger(Player p) {
     }
 
